@@ -4,4 +4,4 @@ __pycache__/
 .venv/
 venv/
 .env
-"@ | Out-File -Encoding utf8 .gitignore
+"@ | Out-File -Encoding utf8 .gitignoregit status
