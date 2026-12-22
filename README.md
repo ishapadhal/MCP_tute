@@ -1,71 +1,105 @@
-# 💳 ReconPro – Payments Reconciliation System
+# 🌦️ Weather App – Model Context Protocol (MCP)
 
-**ReconPro** is a Python-based payment reconciliation application that automates the comparison of payment platform transactions against bank settlement records. It identifies discrepancies, detects settlement exceptions, and provides an interactive dashboard for monitoring reconciliation results.
+A Weather Application built using the **Model Context Protocol (MCP)** that enables AI applications to interact with weather services through standardized tools.
 
-The application helps simplify financial operations by reducing manual verification and making transaction discrepancies easier to investigate.
+This project demonstrates how to build and expose weather-related functionality using an MCP server, allowing MCP-compatible AI clients to request weather information through tool calls.
 
-## 🚀 Features
+## 🚀 Project Overview
 
-- **Automated Reconciliation:** Compare platform transactions with bank settlement records.
-- **Dynamic Data Generation:** Generate different transaction datasets for testing.
-- **Exception Detection:** Identify missing settlements, late settlements, duplicate entries, rounding discrepancies, and orphan refunds.
-- **Interactive Dashboard:** Monitor reconciliation metrics and financial operations.
-- **Transaction Management:** View and search platform transactions and bank settlements.
-- **Exception Management:** Analyze and filter detected reconciliation issues.
-- **Data Visualization:** Interactive charts for reconciliation summaries and exception breakdowns.
-- **Report Generation:** Download reconciliation summaries and exception reports in CSV format.
-- **Unique Transaction IDs:** Generate unique identifiers for simulated transactions.
+The Weather App uses the Model Context Protocol (MCP) to connect AI applications with weather-related functionality.
+
+Instead of directly integrating weather APIs into an AI application, an MCP server exposes weather capabilities as tools that an MCP-compatible client can discover and invoke.
+
+The project demonstrates the practical implementation of MCP architecture and tool integration using Python.
+
+## ✨ Features
+
+- **MCP Server:** Implements a server using the Model Context Protocol.
+- **Weather Tools:** Exposes weather-related functionality through MCP tools.
+- **AI Integration:** Allows compatible AI clients to interact with weather functionality.
+- **Tool Calling:** Enables AI applications to discover and execute available weather tools.
+- **Python Implementation:** Uses Python to implement the server-side functionality.
+
+## 🏗️ Architecture
+
+The application follows the MCP client-server architecture.
+
+```text
+       AI Application / MCP Host
+                  |
+                  |
+              MCP Client
+                  |
+                  | MCP Protocol
+                  |
+             MCP Server
+                  |
+                  |
+          Weather Tools
+                  |
+                  |
+          Weather Service/API
+                  |
+                  |
+           Weather Data
+```
+
+### How It Works
+
+1. The MCP host connects to the Weather MCP server through an MCP client.
+2. The client discovers the tools exposed by the server.
+3. The AI application selects an appropriate weather tool.
+4. The MCP server executes the requested functionality.
+5. The server returns the result to the client.
+6. The AI application uses the returned weather information to respond to the user.
 
 ## 🛠️ Tech Stack
 
-| Technology | Purpose |
-|---|---|
-| Python | Core application and reconciliation logic |
-| Streamlit | Interactive web interface |
-| Pandas | Data processing and manipulation |
-| Plotly | Interactive data visualization |
-| Random | Simulated transaction data generation |
-| UUID | Unique transaction identifiers |
-| Git & GitHub | Version control |
+- **Programming Language:** Python
+- **Protocol:** Model Context Protocol (MCP)
+- **Package Manager:** uv
+- **Communication:** MCP transport supported by the server configuration
 
 ## 📁 Project Structure
 
 ```text
-reconciliation-system/
+Weather-App/
 │
-├── app.py                  # Main Streamlit application
-├── data_generator.py       # Generates transactions and settlements
-├── reconcile.py            # Core reconciliation engine
-├── main.py                 # Additional execution entry point
-├── test_cases.py           # Reconciliation test cases
+├── server/
+│   └── weather.py
 │
-├── .gitignore              # Git ignored files
-└── README.md               # Project documentation
+├── weather.py
+├── pyproject.toml
+├── uv.lock
+└── README.md
 ```
+
+*Adjust the structure above if your actual repository has different filenames or folders.*
 
 ## ⚙️ Installation and Setup
 
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/ishapadhal/reconciliation-system.git
+git clone <YOUR_GITHUB_REPOSITORY_URL>
+cd Weather-App
 ```
 
-### 2. Navigate to the Project Directory
+### 2. Install uv
+
+If uv is not installed:
 
 ```bash
-cd reconciliation-system
+pip install uv
 ```
 
 ### 3. Create a Virtual Environment
 
-Using Python:
-
 ```bash
-python -m venv .venv
+uv venv
 ```
 
-### 4. Activate the Virtual Environment
+### 4. Activate the Environment
 
 **Windows PowerShell:**
 
@@ -76,125 +110,65 @@ python -m venv .venv
 ### 5. Install Dependencies
 
 ```bash
-pip install streamlit pandas plotly
+uv sync
 ```
 
-### 6. Run the Application
+This installs the dependencies defined in `pyproject.toml` and uses the lockfile for reproducible installation.
+
+## ▶️ Running the Project
+
+Run the MCP server using the entry point configured in your project.
+
+For example:
 
 ```bash
-streamlit run app.py
+uv run python weather.py
 ```
 
-The application will open in your browser, usually at:
+If your server entry point is inside the `server` directory:
 
-```text
-http://localhost:8501
+```bash
+uv run python server/weather.py
 ```
 
-## 🔄 How It Works
+Use the command corresponding to your actual server entry point and transport configuration.
 
-ReconPro follows a structured reconciliation workflow:
+## 🔌 MCP Integration
 
-1. **Generate Platform Transactions:** Create simulated payment records containing transaction IDs, amounts, and dates.
-2. **Generate Bank Settlements:** Generate corresponding bank settlement records.
-3. **Introduce Exceptions:** Simulate financial discrepancies to test reconciliation logic.
-4. **Run Reconciliation:** Compare platform and bank records using transaction identifiers.
-5. **Detect Exceptions:** Identify discrepancies and generate reconciliation results.
-6. **Visualize Results:** Display transaction metrics, reconciliation summaries, and exception breakdowns.
-7. **Export Reports:** Download reconciliation summaries and exception records as CSV files.
+The server can be connected to an MCP-compatible AI client.
 
-## 🔍 Exception Detection
+The client uses the MCP protocol to:
 
-The reconciliation engine is designed to identify the following exceptions:
+- Discover available weather tools.
+- Send tool execution requests.
+- Receive structured results.
+- Integrate weather information into AI-generated responses.
 
-| Exception Type | Description |
-|---|---|
-| Missing Settlement | A platform transaction has no corresponding bank settlement. |
-| Late Settlement | A bank settlement is received later than expected. |
-| Duplicate Entry | A transaction appears multiple times in bank settlement records. |
-| Rounding Discrepancy | A difference exists between platform and settlement amounts. |
-| Orphan Refund | A refund exists without a corresponding original transaction. |
-
-## 📊 Application Modules
-
-### 1. Dashboard
-- Total transactions
-- Matched transactions
-- Mismatched transactions
-- Reconciliation match rate
-- Exception breakdown
-- Transaction overview
-
-### 2. Transactions
-- View platform transactions
-- View bank settlements
-- Search transaction records
-- Inspect transaction amounts and dates
-
-### 3. Reconciliation
-- Generate new transaction datasets
-- Execute reconciliation
-- View reconciliation summaries
-- Inspect detected issues
-
-### 4. Exceptions
-- View detected exceptions
-- Filter exceptions by type
-- Analyze individual exception records
-
-### 5. Reports
-- Download reconciliation summary
-- Export exception records
-- Generate CSV reports
-
-## 🧮 Reconciliation Metrics
-
-**Match Rate**
-
-```text
-Match Rate = (Matched Transactions / Total Transactions) × 100
-```
-
-**Unmatched Transactions**
-
-```text
-Unmatched = Total Transactions - Matched Transactions
-```
-
-*Note: The unmatched calculation is a summary estimate. It should not be interpreted as a confirmed missing-settlement count unless the reconciliation engine explicitly classifies those records.*
-
-## 🔮 Future Enhancements
-
-- [ ] PostgreSQL database integration for persistent transaction storage.
-- [ ] CSV and Excel file uploads for real-world reconciliation.
-- [ ] Advanced transaction matching and amount validation.
-- [ ] Manual exception investigation and resolution.
-- [ ] Historical reconciliation reports.
-- [ ] Automated scheduled reconciliation.
-- [ ] User authentication and role-based access.
-- [ ] Audit logs for financial operations.
-- [ ] Bank API integration.
-
-## 💡 Learning Outcomes
+## 🎯 Learning Outcomes
 
 Through this project, I explored:
 
-- Python application development.
-- Financial transaction processing.
-- Data manipulation using Pandas.
-- Reconciliation algorithms and matching logic.
-- Exception detection and handling.
-- Interactive dashboard development using Streamlit.
-- Data visualization using Plotly.
-- Git and GitHub version control.
+- Understanding the Model Context Protocol architecture.
+- Building an MCP server using Python.
+- Exposing application functionality as MCP tools.
+- Understanding MCP client-server communication.
+- Integrating external functionality with AI applications.
+- Working with Python environments and dependency management using uv.
 
-## 👨‍💻 Author
+## 🔮 Future Improvements
 
-**Isha Padhal**
+- Add current weather and forecast capabilities.
+- Support weather information for multiple locations.
+- Improve error handling and input validation.
+- Add structured weather responses.
+- Integrate with additional MCP-compatible AI clients.
 
-- GitHub: [@ishapadhal](https://github.com/ishapadhal)
-- Project Repository: [reconciliation-system](https://github.com/ishapadhal/reconciliation-system)
+## 📚 References
+
+- [Official MCP Documentation](https://modelcontextprotocol.io/)
+- [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk)
+- [uv Documentation](https://docs.astral.sh/uv/)
 
 ---
 
-⭐ If you find this project useful, consider giving the repository a star!
+**Built as a hands-on project to explore the Model Context Protocol (MCP) and AI tool integration.**
